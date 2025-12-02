@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Graduation Poster - Ngô Phước Tài</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700;900&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        font-family: "Montserrat", sans-serif;
+
+        background-color: #f3f4f6;
+
+        display: flex;
+
+        justify-content: center;
+
+        align-items: center;
+
+        min-height: 100vh;
+
+        margin: 0;
+
+        padding: 20px;
+      }
+
+      /* Thêm style để nhận biết vùng có thể sửa */
+
+      [contenteditable="true"] {
+        outline: none;
+
+        border: 1px dashed transparent;
+
+        cursor: text;
+
+        transition: border-color 0.2s;
+      }
+
+      [contenteditable="true"]:hover,
+      [contenteditable="true"]:focus {
+        border-bottom: 1px dashed #ccc;
+
+        background-color: rgba(255, 255, 255, 0.5);
+      }
+
+      /* Khổ giấy A4 tỷ lệ */
+
+      .poster {
+        width: 210mm; /* A4 width */
+
+        height: 297mm; /* A4 height */
+
+        /* CẬP NHẬT: Màu nền Xanh Lục Nhạt Pastel (Light Green Tone) */
+
+        background-color: #f1f8e9;
+
+        position: relative;
+
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+
+        overflow: hidden;
+
+        display: flex;
+
+        flex-direction: column;
+
+        justify-content: space-between;
+
+        /* Scale cho màn hình nhỏ */
+
+        transform-origin: top center;
+      }
+
+      /* Họa tiết nền tối giản (Tech dots) - đổi màu chấm nhẹ hơn cho hợp nền xanh */
+
+      .bg-pattern {
+        position: absolute;
+
+        top: 0;
+
+        left: 0;
+
+        right: 0;
+
+        bottom: 0;
+
+        background-image: radial-gradient(#dce7db 1px, transparent 1px);
+
+        background-size: 20px 20px;
+
+        opacity: 0.6;
+
+        z-index: 0;
+      }
+
+      .content-layer {
+        position: relative;
+
+        z-index: 10;
+
+        height: 100%;
+
+        display: flex;
+
+        flex-direction: column;
+
+        align-items: center;
+
+        padding: 50px 40px;
+      }
+
+      .serif-font {
+        font-family: "Playfair Display", serif;
+      }
+
+      .hcmus-blue {
+        color: #003b70;
+      }
+
+      /* Hiệu ứng cho khung ảnh */
+
+      .photo-frame:hover .upload-overlay {
+        opacity: 1;
+      }
+
+      @media screen and (max-width: 800px) {
+        .poster {
+          transform: scale(0.45);
+
+          margin-bottom: -150mm; /* Bù trừ khoảng trắng do scale */
+        }
+      }
+
+      @media print {
+        body {
+          background: none;
+
+          margin: 0;
+
+          padding: 0;
+        }
+
+        .poster {
+          box-shadow: none;
+
+          width: 100%;
+
+          height: 100%;
+
+          transform: none;
+
+          /* Đảm bảo in ra màu nền */
+
+          -webkit-print-color-adjust: exact;
+
+          print-color-adjust: exact;
+        }
+
+        .no-print {
+          display: none;
+        }
+
+        /* Ẩn các đường viền edit khi in */
+
+        [contenteditable="true"] {
+          border: none !important;
+
+          background: none !important;
+        }
+
+        /* Ẩn overlay upload khi in */
+
+        .upload-overlay {
+          display: none !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Poster Area -->
+
+    <div class="poster">
+      <div class="bg-pattern"></div>
+
+      <div class="content-layer justify-between">
+        <!-- HEADER: LOGO & SCHOOL -->
+
+        <div class="text-center w-full flex flex-col items-center">
+          <!-- Logo chính -->
+
+          <img
+            src="main_logo.png"
+            alt="HCMUS Logo"
+            class="h-28 w-auto mb-6 object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='block'"
+          />
+
+          <div class="hidden text-4xl text-blue-900 mb-4">
+            <i class="fas fa-university"></i>
+          </div>
+
+          <p
+            class="text-xs uppercase tracking-[0.2em] text-gray-500 font-bold mb-1"
+          >
+            Vietnam National University
+          </p>
+
+          <h3 class="text-sm uppercase tracking-widest font-bold hcmus-blue">
+            University of Science - HCMUS
+          </h3>
+        </div>
+
+        <!-- MAIN CONTENT: NAME & EVENT -->
+
+        <div class="flex flex-col items-center text-center w-full my-auto">
+          <p class="serif-font italic text-gray-500 text-xl mb-2">
+            A Warm Invitation to Celebrate My Graduation
+          </p>
+
+          <div><br /></div>
+
+          <h1
+            class="text-4xl md:text-4xl font-black uppercase tracking-wider text-gray-900 mb-2 leading-tight"
+          >
+            Graduation Ceremony
+          </h1>
+
+          <!-- Thay thế deco-line bằng Icon -->
+
+          <div class="my-4 text-[#003B70] text-3xl opacity-80">
+            <i class="fas fa-scroll"></i>
+          </div>
+
+          <!-- PHOTO FRAME CENTER -->
+
+          <div
+            class="relative group photo-frame mb-4 cursor-pointer"
+            onclick="document.getElementById('upload-photo').click()"
+          >
+            <!-- Vòng tròn ảnh -->
+
+            <div
+              class="w-48 h-48 md:w-56 md:h-56 rounded-full bg-gray-200 border-4 border-white shadow-xl overflow-hidden flex items-center justify-center mx-auto relative z-10"
+            >
+              <div
+                class="w-48 h-48 md:w-56 md:h-56 rounded-full bg-[#003B70] border-4 border-white shadow-xl overflow-hidden flex items-center justify-center mx-auto relative z-10"
+              >
+                <img
+                  src="Profile.jpg"
+                  alt="Portrait"
+                  class="w-full h-full object-cover p-0"
+                  style="object-position: center 20%"
+                  id="portrait-img"
+                />
+              </div>
+            </div>
+
+            <!-- Icon Mũ Cử Nhân Trang Trí -->
+
+            <div
+              class="absolute -top-4 -right-2 text-yellow-500 text-5xl z-20 drop-shadow-md transform rotate-12"
+            >
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+
+            <!-- Input file ẩn -->
+
+            <input
+              type="file"
+              id="upload-photo"
+              class="hidden"
+              accept="image/*"
+              onchange="loadFile(event)"
+            />
+          </div>
+
+          <!-- END PHOTO FRAME -->
+
+          <div class="space-y-1">
+            <p
+              class="text-sm font-semibold tracking-widest text-gray-400 uppercase mt-2"
+            >
+              Of
+            </p>
+
+            <h2
+              class="text-4xl md:text-5xl font-bold hcmus-blue uppercase mb-2 tracking-wide"
+              style="font-weight: 800"
+            >
+              Ngô Phước Tài
+            </h2>
+
+            <p class="text-sm font-semibold tracking-widest text-gray-400 mt-2">
+              aka
+            </p>
+
+            <h2
+              class="text-4xl md:text-5xl font-bold hcmus-blue uppercase mb-2 tracking-wide"
+              style="font-weight: 600"
+            >
+              LuckyChains
+            </h2>
+
+            <div class="flex items-center justify-center gap-2 text-gray-700">
+              <i class="fas fa-laptop-code text-sm opacity-50"></i>
+
+              <p contenteditable="true" class="text-lg md:text-xl font-medium">
+                Faculty of Information Technology
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOTER: DETAILS -->
+
+        <div class="w-full">
+          <!-- CẬP NHẬT: Grid 4 cột để chứa đủ thông tin trên 1 dòng -->
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-4 gap-4 border-t border-gray-300 pt-8 text-center md:text-left"
+          >
+            <!-- Thời gian -->
+
+            <div class="flex flex-col items-center md:items-start">
+              <div class="text-blue-900 text-2xl mb-2">
+                <i class="far fa-clock"></i>
+              </div>
+
+              <h4
+                class="font-bold text-gray-900 uppercase tracking-wide text-xs mb-1"
+              >
+                Time
+              </h4>
+
+              <p class="text-gray-900 font-medium text-base">
+                11:00 AM - Saturday
+              </p>
+
+              <p class="text-gray-600 font-light text-xs">06 December 2025</p>
+            </div>
+
+            <!-- Địa điểm -->
+
+            <div class="flex flex-col items-center md:items-start">
+              <div class="text-blue-900 text-2xl mb-2">
+                <i class="fas fa-map-marker-alt"></i>
+              </div>
+
+              <h4
+                class="font-bold text-gray-900 uppercase tracking-wide text-xs mb-1"
+              >
+                Venue
+              </h4>
+
+              <p class="text-gray-900 font-medium text-base">Lecture Hall 1</p>
+
+              <p class="text-gray-600 font-light text-xs">
+                227 Nguyễn Văn Cừ, Chợ Quán Ward, HCMC
+              </p>
+            </div>
+
+            <!-- Nơi gửi xe (Mới thêm vào) -->
+
+            <div class="flex flex-col items-center md:items-start">
+              <div class="text-blue-900 text-2xl mb-2">
+                <i class="fas fa-parking"></i>
+              </div>
+
+              <h4
+                class="font-bold text-gray-900 uppercase tracking-wide text-xs mb-1"
+              >
+                Parking Areas
+              </h4>
+
+              <div class="text-gray-600 font-light text-xs leading-relaxed">
+                <p>Nowzone</p>
+
+                <p>Ho Chi Minh University of Education</p>
+
+                <p>Lê Hồng Phong High School</p>
+              </div>
+            </div>
+
+            <!-- Liên hệ -->
+
+            <div class="flex flex-col items-center md:items-start">
+              <div class="text-blue-900 text-2xl mb-2">
+                <i class="fas fa-phone-alt"></i>
+              </div>
+
+              <h4
+                class="font-bold text-gray-900 uppercase tracking-wide text-xs mb-1"
+              >
+                Contact
+              </h4>
+
+              <p class="text-gray-900 font-medium text-base">Phước Tài</p>
+
+              <p class="text-gray-600 font-light text-xs">0914 161 773</p>
+            </div>
+          </div>
+
+          <!-- Footer Decor -->
+
+          <div class="w-full flex justify-center mt-6 opacity-20">
+            <i class="fas fa-code text-xl text-gray-400"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
